@@ -35,35 +35,24 @@ footer{text-align:center;padding:22px;color:var(--muted);font-size:12px;border-t
 <header><div class="wrap">
 <div class="eyebrow">Anna University · Regulation 2025 · CS25C13</div>
 <h1>Database Management Systems</h1>
-<p>Unit I · Interactive Learning Portal — learn each concept, recall the key term, and test your understanding.</p>
-<div class="meta"><span class="pill">Unit I: DBMS and Data Modeling</span><span class="pill">6 learning topics</span><span class="pill">One-word practice + MCQs</span></div>
+<p>Unit I · Learning Portal — study the original topic PDFs and practise MCQs.</p>
+<div class="meta"><span class="pill">Unit I: DBMS and Data Modeling</span><span class="pill">6 learning topics</span><span class="pill">MCQ practice</span></div>
 </div></header>
 <nav><div class="navinner">
-<button class="active" data-page="home">Home</button><button data-page="learn">Study topics</button><button data-page="short">One-word practice</button><button data-page="mcq">MCQ practice</button><button data-page="exam">Exam questions</button>
+<button class="active" data-page="home">Home</button><button data-page="learn">Study topics</button><button data-page="mcq">MCQ practice</button><button data-page="exam">Exam questions</button>
 </div></nav>
 <main class="wrap">
 <section id="home" class="panel active">
 <div class="sectionhead"><div><h2>Welcome to Unit I</h2><p>Choose a topic and learn at your own pace.</p></div></div>
-<div class="notice"><b>How to use this portal:</b> Read a topic summary → study the key concepts → answer the one-word questions → practise the MCQs → revise the exam questions.</div>
+<div class="notice"><b>How to use this portal:</b> Open the original PDF for each topic, then practise the MCQs and revise the exam questions.</div>
 <div id="homeTopics" class="grid"></div>
 <div class="card" style="margin-top:16px"><h3 style="margin-top:0;color:var(--navy)">Unit I syllabus coverage</h3><p class="smallmuted">Purpose of DBMS · Architecture and types of DBMS · Data Models · DBMS Architecture · Database Users and Languages: DDL, DML and DCL · Basic SQL Queries.</p><p class="smallmuted">The learning notes and question bank on this site are based on the classroom materials provided for this course.</p></div>
 </section>
 <section id="learn" class="panel">
-<div class="sectionhead"><div><h2>Study topics</h2><p>Select a topic to read the explanation and key terms.</p></div></div>
+<div class="sectionhead"><div><h2>Study topics</h2><p>Select a topic to view its original PDF.</p></div></div>
 <div id="learnTopics" class="grid"></div>
 </section>
 <section id="topicView" class="panel"><div id="topicContent"></div></section>
-<section id="short" class="panel">
-<div class="sectionhead"><div><h2>One-word practice</h2><p>Complete the missing technical term. Answers are checked instantly.</p></div>
-<select id="shortFilter" class="filter"><option value="all">All topics</option></select></div>
-<div class="card quizbox">
-<div class="progressrow"><span id="shortCount">Question 1</span><span id="shortScore">Score: 0</span></div><div class="progress"><div class="bar" id="shortBar"></div></div>
-<div id="shortTopic" class="tag"></div><div class="question" id="shortQuestion"></div>
-<div class="answerrow"><input id="shortAnswer" placeholder="Type one word or short term..." autocomplete="off"><button class="primary" id="checkShort">Check answer</button></div>
-<div class="hint" id="shortHint">Tip: Think of the important technical term from the lesson.</div><div class="feedback" id="shortFeedback"></div>
-<div style="display:flex;gap:8px;margin-top:16px"><button class="secondary" id="showHint">Show hint</button><button class="primary" id="nextShort" style="margin-left:auto">Next question</button></div>
-</div>
-</section>
 <section id="mcq" class="panel">
 <div class="sectionhead"><div><h2>One-mark MCQ practice</h2><p>30 questions based on the uploaded Unit I MCQ question bank.</p></div></div>
 <div class="card quizbox"><div class="progressrow"><span id="mcqCount">Question 1 of 30</span><span id="mcqScore">Score: 0</span></div><div class="progress"><div class="bar" id="mcqBar"></div></div>
@@ -82,21 +71,12 @@ const DATA = {"topics": [{"id": "t1", "title": "01 · Data, Information and Data
 const $ = id => document.getElementById(id);
 function nav(page){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>nav(b.dataset.page)));
-function topicCard(t){return `<div class="card topiccard" onclick="openTopic('${t.id}')"><span class="tag">${t.tag}</span><h3>${t.title}</h3><p>${t.summary}</p><span class="link">Open learning notes →</span></div>`}
+const PDF_FILES = {t1:"Unit1_Topic01_Data_Information_Database.pdf",t2:"DBMS_Unit1_Topic02_DBMS_FlatFile_Purpose_of_DBMS.pdf",t3:"DBMS_Unit1_Topic03_DBMS_Architecture(1).pdf",t4:"DBMS_Unit1_Topic04_Data_Models(1).pdf",t5:"DBMS_Unit1_Topic05_Structure_and_Components(1).pdf",t6:"DBMS_Unit1_Topic06_DDL_DML_DCL(1).pdf"};
+function pdfPath(id){return "pdfs/"+encodeURIComponent(PDF_FILES[id]);}
+function topicCard(t){return `<div class="card topiccard" onclick="openTopic('${t.id}')"><span class="tag">${t.tag}</span><h3>${t.title}</h3><p>${t.summary}</p><span class="link">Open topic and original PDF →</span></div>`}
 $('homeTopics').innerHTML=DATA.topics.map(topicCard).join('');
 $('learnTopics').innerHTML=DATA.topics.map(topicCard).join('');
-function openTopic(id){const t=DATA.topics.find(x=>x.id===id);$('topicContent').innerHTML=`<div class="topichead"><div><span class="tag">${t.tag}</span><h2>${t.title}</h2><p class="smallmuted">${t.summary}</p></div><button class="back" onclick="nav('learn')">← All topics</button></div><div class="card">${t.sections.map(s=>`<div class="lesson"><h3>${s[0]}</h3><p>${s[1]}</p><div class="example">${s[2]}</div></div>`).join('')}</div><div class="card" style="margin-top:14px"><h3 style="color:var(--navy);margin-top:0">Key terms to remember</h3><div class="termgrid">${t.terms.map(x=>`<div class="term"><b>${x[0]}</b><span class="smallmuted">${x[1]}</span></div>`).join('')}</div></div><div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="primary" onclick="setShortTopic('${id}')">Practise this topic</button><button class="secondary" onclick="nav('mcq')">Go to MCQs</button></div>`;nav('topicView');}
-const topicName=id=>DATA.topics.find(t=>t.id===id)?.title||'Unit I';
-let shortList=[],shortIndex=0,shortScore=0,shortDone=new Set();
-function resetShort(){let f=$('shortFilter').value;shortList=DATA.shortqs.map((q,i)=>({...q,idx:i})).filter(q=>f==='all'||q.topic===f);shortIndex=0;shortScore=0;shortDone.clear();renderShort();}
-function setShortTopic(id){$('shortFilter').value=id;resetShort();nav('short');}
-DATA.topics.forEach(t=>{$('shortFilter').insertAdjacentHTML('beforeend',`<option value="${t.id}">${t.title}</option>`)});
-$('shortFilter').addEventListener('change',resetShort);
-function renderShort(){if(!shortList.length)return;$('shortCount').textContent=`Question ${shortIndex+1} of ${shortList.length}`;$('shortScore').textContent=`Score: ${shortScore}`;$('shortBar').style.width=`${shortDone.size/shortList.length*100}%`;let q=shortList[shortIndex];$('shortTopic').textContent=topicName(q.topic);$('shortQuestion').textContent=q.q;$('shortAnswer').value='';$('shortFeedback').className='feedback';$('shortFeedback').textContent='';$('shortHint').textContent='Tip: Think of the important technical term from the lesson.';$('shortAnswer').disabled=false;$('checkShort').disabled=false;}
-function checkShort(){let q=shortList[shortIndex],v=$('shortAnswer').value.trim().toLowerCase().replace(/[.]/g,'');if(!v){$('shortFeedback').className='feedback bad';$('shortFeedback').textContent='Type an answer first.';return;}if(q.accepted.includes(v)){if(!shortDone.has(q.idx)){shortScore++;shortDone.add(q.idx)}$('shortFeedback').className='feedback good';$('shortFeedback').textContent='Correct! The answer is '+q.answer+'.';$('shortAnswer').disabled=true;$('checkShort').disabled=true;}else{$('shortFeedback').className='feedback bad';$('shortFeedback').textContent='Not quite. Try again, or use “Show hint”.';}}
-$('checkShort').onclick=checkShort;$('shortAnswer').addEventListener('keydown',e=>{if(e.key==='Enter')checkShort()});
-$('showHint').onclick=()=>{let q=shortList[shortIndex];$('shortHint').textContent='Hint: '+q.answer[0]+'… ('+q.answer.length+' characters in the answer)';};
-$('nextShort').onclick=()=>{shortIndex=(shortIndex+1)%shortList.length;renderShort();};resetShort();
+function openTopic(id){const t=DATA.topics.find(x=>x.id===id);$('topicContent').innerHTML=`<div class="topichead"><div><h2>${t.title}</h2></div><button class="back" onclick="nav('learn')">← All topics</button></div><div class="card"><p><a class="link" href="${pdfPath(id)}" target="_blank" rel="noopener">Open PDF in a new tab</a> · <a class="link" href="${pdfPath(id)}" download>Download PDF</a></p><iframe title="Original topic PDF" src="${pdfPath(id)}" style="width:100%;height:760px;border:1px solid var(--line);border-radius:8px"></iframe></div>`;nav('topicView');}
 let mi=0,ms=0,mcqAnswered=false;
 function renderMcq(){if(mi>=DATA.mcqs.length){$('mcqQuestion').textContent=`Practice completed! Your score: ${ms} / ${DATA.mcqs.length}`;$('mcqOptions').innerHTML='';$('mcqFeedback').className='feedback good';$('mcqFeedback').textContent='Well done. Restart to practise again.';$('nextMcq').style.display='none';$('restartMcq').style.display='inline-block';$('mcqCount').textContent='Completed';$('mcqBar').style.width='100%';$('mcqScore').textContent=`Score: ${ms}`;return;}
 let q=DATA.mcqs[mi];mcqAnswered=false;$('mcqCount').textContent=`Question ${mi+1} of ${DATA.mcqs.length}`;$('mcqScore').textContent=`Score: ${ms}`;$('mcqBar').style.width=`${mi/DATA.mcqs.length*100}%`;$('mcqQuestion').textContent=(mi+1)+'. '+q.q;$('mcqFeedback').className='feedback';$('mcqFeedback').textContent='';$('mcqOptions').innerHTML=q.options.map((o,i)=>`<button class="mcq-option" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('');document.querySelectorAll('.mcq-option').forEach(b=>b.onclick=()=>chooseMcq(+b.dataset.i));$('nextMcq').disabled=true;}

@@ -22,3 +22,6 @@ Download `index.html` and open it in a modern browser. No installation or extern
 
 ## Notes
 The site is a learning aid, not an official Anna University publication. The content follows the supplied classroom files. Basic SQL examples are included in the DDL/DML/DCL topic.
+
+
+**PDF documents:** Keep the `pdfs` folder in the repository root beside `index.html`. Each topic page embeds its original uploaded PDF and provides open/download links.
